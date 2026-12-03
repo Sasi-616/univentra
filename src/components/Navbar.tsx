@@ -62,17 +62,16 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
         scrolled ? 'border-b border-slate-200/80 shadow-xs' : ''
       }`}
     >
-      <div className="mx-auto flex max-w-(--container-page) items-center justify-between gap-6 px-5 py-5 md:px-10 xl:px-20 xl:py-[1.5rem]">
-        <div className="flex items-center">
-          <Link to="/" className="flex shrink-0 items-center" aria-label="UNIVENTRA Home">
-            <img
-              src="/assets/logos/Logo.svg"
-              alt="UNIVENTRA — Education. Administration. Connected."
-              className="h-9 w-auto object-contain"
-            />
-          </Link>
+      <div className="mx-auto flex max-w-(--container-page) items-center justify-between gap-6 px-5 py-4 md:px-10 xl:px-20 xl:py-5">
+        <Link to="/" className="flex shrink-0 items-center" aria-label="UNIVENTRA Home">
+          <img
+            src="/assets/logos/Logo.svg"
+            alt="UNIVENTRA — Education. Administration. Connected."
+            className="h-12 w-auto object-contain sm:h-14"
+          />
+        </Link>
 
-          <nav className="ms-[3.25rem] hidden items-center gap-7 xl:flex" aria-label="Main">
+        <nav className="hidden items-center gap-8 xl:flex" aria-label="Main">
             <div
               className="relative"
               onMouseEnter={() => setOpenMenu('modules')}
@@ -220,7 +219,6 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
               Contact
             </NavLink>
           </nav>
-        </div>
 
         {/* Right Actions (Exact MAC Outlined Pill + Circular Dark Button) */}
         <div className="flex shrink-0 items-center gap-2.5">

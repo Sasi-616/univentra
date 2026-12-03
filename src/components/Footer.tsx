@@ -26,7 +26,7 @@ export function Footer({ onOpenDemo }: FooterProps) {
             <img
               src="/assets/logos/Logo.svg"
               alt="UNIVENTRA — Education. Administration. Connected."
-              className="h-9 w-auto object-contain"
+              className="h-12 w-auto object-contain sm:h-14"
             />
           </Link>
           <p className="mt-4 text-sm leading-relaxed text-[#475569]">
