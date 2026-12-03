@@ -1,27 +1,46 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ArrowRight,
+  GraduationCap,
+  Fingerprint,
+  IndianRupee,
+  Bus,
+  Shield,
+  Users,
+  Building2,
+  BookOpen,
+} from 'lucide-react';
 
 interface NavbarProps {
   onOpenDemo: (plan?: string) => void;
 }
 
-const navLinks = [
-  { label: 'Home', to: '/' },
-  { label: 'Features', to: '/features' },
-  { label: 'Portals', to: '/portals' },
-  { label: 'Pricing', to: '/pricing' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
+const modulesMenu = [
+  { icon: GraduationCap, title: 'Admissions & SIS', sub: 'Paperless enrollment & 360° profiles', to: '/features' },
+  { icon: Fingerprint, title: 'Attendance & Exams', sub: 'Biometric sync & CBCS / CBSE grades', to: '/features' },
+  { icon: IndianRupee, title: 'Fees & Staff Payroll', sub: 'UPI auto-sync, GST receipts & HR', to: '/features' },
+  { icon: Bus, title: 'Campus & Transport', sub: 'GPS bus tracking, hostel & library', to: '/features' },
+];
+
+const portalsMenu = [
+  { icon: Shield, title: 'Principal & Admin', sub: 'Real-time campus KPIs & approvals', to: '/portals' },
+  { icon: BookOpen, title: 'Faculty & HODs', sub: '10-second roll call & marks entry', to: '/portals' },
+  { icon: Users, title: 'Parent & Student', sub: 'Multi-child UPI pay & hall tickets', to: '/portals' },
+  { icon: Building2, title: 'Multi-Campus Trust', sub: 'Master switcher & consolidated finance', to: '/portals' },
 ];
 
 export function Navbar({ onOpenDemo }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<'modules' | 'portals' | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -38,73 +57,203 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-slate-200/80 bg-white/85 backdrop-blur-md transition-shadow duration-200 ${
-        scrolled ? 'shadow-sm' : ''
+      className={`sticky top-0 z-50 bg-[#F4F4F4]/90 backdrop-blur-md transition-shadow duration-200 ${
+        scrolled ? 'border-b border-slate-200/80 shadow-xs' : ''
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex shrink-0 items-center" aria-label="UNIVENTRA Home">
-          <img
-            src="/assets/logos/Logo.svg"
-            alt="UNIVENTRA — Education. Administration. Connected."
-            className="h-9 w-auto object-contain"
-          />
-        </Link>
+      <div className="mx-auto flex max-w-(--container-page) items-center justify-between gap-6 px-5 py-5 md:px-10 xl:px-20 xl:py-[1.5rem]">
+        <div className="flex items-center">
+          <Link to="/" className="flex shrink-0 items-center" aria-label="UNIVENTRA Home">
+            <img
+              src="/assets/logos/Logo.svg"
+              alt="UNIVENTRA — Education. Administration. Connected."
+              className="h-9 w-auto object-contain"
+            />
+          </Link>
 
-        {/* Center Horizontal Links */}
-        <nav className="hidden lg:block" aria-label="Primary">
-          <ul className="flex items-center gap-1">
-            {navLinks.map((link) => (
-              <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end={link.to === '/'}
-                  className={({ isActive }) =>
-                    `rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-[#EEF2FF] font-semibold text-[#2563EB]'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <nav className="ms-[3.25rem] hidden items-center gap-7 xl:flex" aria-label="Main">
+            {/* Modules Mega-Menu */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenMenu('modules')}
+              onMouseLeave={() => setOpenMenu(null)}
+            >
+              <button
+                type="button"
+                aria-expanded={openMenu === 'modules'}
+                onClick={() => setOpenMenu(openMenu === 'modules' ? null : 'modules')}
+                className="flex cursor-pointer items-center gap-2 py-2 text-base font-medium tracking-[-0.02em] whitespace-nowrap text-[#0F172A] transition-colors hover:text-[#2563EB]"
+              >
+                Modules
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                    openMenu === 'modules' ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <AnimatePresence>
+                {openMenu === 'modules' && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute top-full left-0 z-50 mt-1 w-[540px] rounded-2xl border border-slate-200 bg-white p-3 shadow-xl"
+                  >
+                    <div className="grid grid-cols-2 gap-1">
+                      {modulesMenu.map(({ icon: Icon, title, sub, to }) => (
+                        <Link
+                          key={title}
+                          to={to}
+                          onClick={() => setOpenMenu(null)}
+                          className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50"
+                        >
+                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#EEF2FF] text-[#1E3A8A]">
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <span className="min-w-0 grow">
+                            <span className="block text-sm font-semibold tracking-[-0.02em] text-[#0F172A]">
+                              {title}
+                            </span>
+                            <span className="mt-0.5 block text-xs text-slate-500">{sub}</span>
+                          </span>
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Portals Mega-Menu */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenMenu('portals')}
+              onMouseLeave={() => setOpenMenu(null)}
+            >
+              <button
+                type="button"
+                aria-expanded={openMenu === 'portals'}
+                onClick={() => setOpenMenu(openMenu === 'portals' ? null : 'portals')}
+                className="flex cursor-pointer items-center gap-2 py-2 text-base font-medium tracking-[-0.02em] whitespace-nowrap text-[#0F172A] transition-colors hover:text-[#2563EB]"
+              >
+                Portals
+                <ChevronDown
+                  className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                    openMenu === 'portals' ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <AnimatePresence>
+                {openMenu === 'portals' && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute top-full left-0 z-50 mt-1 w-[540px] rounded-2xl border border-slate-200 bg-white p-3 shadow-xl"
+                  >
+                    <div className="grid grid-cols-2 gap-1">
+                      {portalsMenu.map(({ icon: Icon, title, sub, to }) => (
+                        <Link
+                          key={title}
+                          to={to}
+                          onClick={() => setOpenMenu(null)}
+                          className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50"
+                        >
+                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#EEF2FF] text-[#1E3A8A]">
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <span className="min-w-0 grow">
+                            <span className="block text-sm font-semibold tracking-[-0.02em] text-[#0F172A]">
+                              {title}
+                            </span>
+                            <span className="mt-0.5 block text-xs text-slate-500">{sub}</span>
+                          </span>
+                          <ArrowRight
+                            className="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <NavLink
+              to="/pricing"
+              className={({ isActive }) =>
+                `py-2 text-base font-medium tracking-[-0.02em] whitespace-nowrap transition-colors ${
+                  isActive ? 'text-[#2563EB]' : 'text-[#0F172A] hover:text-[#2563EB]'
+                }`
+              }
+            >
+              Pricing
+            </NavLink>
+            <NavLink
+              to="/about"
+              className={({ isActive }) =>
+                `py-2 text-base font-medium tracking-[-0.02em] whitespace-nowrap transition-colors ${
+                  isActive ? 'text-[#2563EB]' : 'text-[#0F172A] hover:text-[#2563EB]'
+                }`
+              }
+            >
+              About
+            </NavLink>
+            <NavLink
+              to="/contact"
+              className={({ isActive }) =>
+                `py-2 text-base font-medium tracking-[-0.02em] whitespace-nowrap transition-colors ${
+                  isActive ? 'text-[#2563EB]' : 'text-[#0F172A] hover:text-[#2563EB]'
+                }`
+              }
+            >
+              Contact
+            </NavLink>
+          </nav>
+        </div>
 
         {/* Right Actions */}
         <div className="flex shrink-0 items-center gap-3">
           <Link
             to="/login"
-            className="hidden rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 lg:inline-flex"
+            className="hidden rounded-full px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-white xl:inline-flex"
           >
-            Login
+            Institution Login
           </Link>
           <button
             type="button"
             onClick={() => onOpenDemo()}
-            className="hidden cursor-pointer items-center justify-center rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8] sm:inline-flex"
+            className="hidden cursor-pointer items-center justify-center rounded-full border border-[#0F172A] bg-[#0F172A] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] sm:inline-flex"
           >
-            Book Free Demo
+            Get started
           </button>
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={drawerOpen}
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-900 lg:hidden"
+            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-slate-300 bg-white text-[#0F172A] xl:hidden"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Mobile Slide-out Drawer */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {drawerOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="fixed inset-0 z-50 xl:hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -121,7 +270,7 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
               className="fixed inset-y-0 right-0 flex h-dvh w-[min(86dvw,340px)] flex-col gap-5 border-l border-slate-200 bg-white p-5 shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                <span className="font-[family-name:var(--font-display)] font-bold text-slate-900">
+                <span className="font-[family-name:var(--font-display)] font-bold text-[#0F172A]">
                   Navigation
                 </span>
                 <button
@@ -136,7 +285,14 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
 
               <nav aria-label="Mobile Primary">
                 <ul className="flex flex-col gap-1">
-                  {navLinks.map((link) => (
+                  {[
+                    { label: 'Home', to: '/' },
+                    { label: 'Modules (18+)', to: '/features' },
+                    { label: 'Role Portals', to: '/portals' },
+                    { label: 'Pricing', to: '/pricing' },
+                    { label: 'About Shanix', to: '/about' },
+                    { label: 'Contact & Demo', to: '/contact' },
+                  ].map((link) => (
                     <li key={link.to}>
                       <NavLink
                         to={link.to}
@@ -161,7 +317,7 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
                 <Link
                   to="/login"
                   onClick={() => setDrawerOpen(false)}
-                  className="w-full rounded-full border border-slate-200 bg-white px-5 py-3 text-center text-sm font-semibold text-[#1E3A8A] transition-colors hover:bg-[#EEF2FF]"
+                  className="w-full rounded-full border border-slate-200 bg-white px-5 py-3 text-center text-sm font-semibold text-[#1E3A8A]"
                 >
                   Institution Login
                 </Link>
@@ -171,7 +327,7 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
                     setDrawerOpen(false);
                     onOpenDemo();
                   }}
-                  className="w-full cursor-pointer rounded-full bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
+                  className="w-full cursor-pointer rounded-full bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white"
                 >
                   Book Free Demo
                 </button>

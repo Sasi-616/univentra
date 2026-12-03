@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 interface PricingProps {
   onOpenDemo: (plan?: string) => void;
@@ -9,56 +9,27 @@ interface PricingProps {
 const plans = [
   {
     name: 'Starter',
-    tagline: 'For Growing Schools & Coaching Institutes',
+    dot: 'bg-[#2563EB]',
     annual: '16',
     quarterly: '20',
-    annualNote: 'Billed annually • Min. 250 students',
-    quarterlyNote: 'Billed quarterly • Min. 250 students',
+    desc: 'For growing schools & institutes: Core SIS, daily attendance, fee ledgers, and parent web alerts.',
     popular: false,
-    features: [
-      'Student Information System (SIS)',
-      'Daily & Period Attendance',
-      'Fee Ledgers & Receipt Generation',
-      'Parent & Student Web Portals',
-      'SMS & Email Notifications',
-    ],
-    cta: 'Get Started with Starter',
   },
   {
     name: 'Professional',
-    tagline: 'For Full-Scale K-12 Schools & Degree Colleges',
+    dot: 'bg-[#059669]',
     annual: '28',
     quarterly: '35',
-    annualNote: 'Billed annually • Best value for 500+ students',
-    quarterlyNote: 'Billed quarterly • Best value for 500+ students',
+    desc: 'Most Popular for K-12 & colleges: Admissions, CBSE/CBCS exams, Razorpay UPI, LMS, HR & payroll.',
     popular: true,
-    features: [
-      'Everything in Starter, plus:',
-      'Online Admissions & Merit Lists',
-      'Exams, Hall Tickets & CBSE / CGPA Cards',
-      'Razorpay / Cashfree UPI Fee Sync',
-      'LMS, Assignments & QR Certificates',
-      'Staff HR, Leave & Payroll Engine',
-    ],
-    cta: 'Book Professional Demo',
   },
   {
     name: 'Enterprise',
-    tagline: 'For Universities & Multi-Campus Trusts',
+    dot: 'bg-[#1E3A8A]',
     annual: '42',
     quarterly: '52',
-    annualNote: 'Custom volume tiers for 3,000+ students',
-    quarterlyNote: 'Custom volume tiers for 3,000+ students',
+    desc: 'For universities & multi-campus trusts: Master switcher, biometric/GPS APIs, custom domain & SLA.',
     popular: false,
-    features: [
-      'Everything in Professional, plus:',
-      'Multi-Campus Super Admin Switcher',
-      'Biometric, RFID & Live GPS Bus APIs',
-      'Custom White-Label Domain & Branding',
-      'WhatsApp Business API Automation',
-      'Dedicated Account Manager & SLA',
-    ],
-    cta: 'Request Custom Quote',
   },
 ];
 
@@ -66,106 +37,92 @@ export function Pricing({ onOpenDemo }: PricingProps) {
   const [isAnnual, setIsAnnual] = useState(true);
 
   return (
-    <section id="pricing" className="bg-white py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <span className="mb-3 inline-block rounded-full bg-[#EEF2FF] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
-            Transparent SaaS Pricing
-          </span>
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
-            Predictable Per-Student Pricing Built for Scale
-          </h2>
-          <p className="mt-3.5 text-base text-[#475569] sm:text-lg">
-            No hidden server fees or surprise upgrade charges. Start with core operations and scale across campuses effortlessly.
+    <section id="services" className="mx-auto max-w-(--container-page) px-5 pt-16 pb-16 md:px-10 lg:pt-[4.25rem] lg:pb-[6rem] xl:px-20">
+      {/* MAC Split Section Header */}
+      <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_34.75rem] lg:gap-6">
+        <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+          Predictable Per-Student SaaS Plans Built for Scale
+        </h2>
+        <div className="flex flex-col items-start justify-between gap-5">
+          <p className="text-base leading-relaxed text-[#475569]">
+            No hidden server fees or surprise upgrade charges. Toggle annual billing to save 20% across every campus tier.
           </p>
-
-          {/* Pill Switcher */}
-          <div
-            className="mt-8 inline-flex items-center rounded-full bg-slate-100 p-1"
-            role="group"
-            aria-label="Billing Cycle"
-          >
-            <button
-              type="button"
-              onClick={() => setIsAnnual(true)}
-              className={`cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                isAnnual ? 'bg-white text-[#0F172A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center rounded-full bg-white p-1 border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setIsAnnual(true)}
+                className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                  isAnnual ? 'bg-[#0F172A] text-white' : 'text-slate-600'
+                }`}
+              >
+                Annual (-20%)
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsAnnual(false)}
+                className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                  !isAnnual ? 'bg-[#0F172A] text-white' : 'text-slate-600'
+                }`}
+              >
+                Quarterly
+              </button>
+            </div>
+            <Link
+              to="/pricing"
+              className="rounded-full border border-[#0F172A] px-5 py-2 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white"
             >
-              Annual <span className="ml-1 text-[#059669]">(Save 20%)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsAnnual(false)}
-              className={`cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                !isAnnual ? 'bg-white text-[#0F172A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Quarterly
-            </button>
+              Compare All Features
+            </Link>
           </div>
         </div>
+      </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-3">
-          {plans.map((plan, idx) => (
-            <motion.article
-              key={plan.name}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className={`relative flex flex-col rounded-2xl bg-white p-8 ${
-                plan.popular
-                  ? 'ring-2 ring-[#2563EB] shadow-xl'
-                  : 'border border-slate-200 shadow-xs'
-              }`}
-            >
-              {plan.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#2563EB] px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-                  Most Popular
-                </div>
-              )}
-
-              <div>
-                <h3 className="text-xl font-bold text-[#0F172A]">{plan.name}</h3>
-                <p className="mt-1 text-sm text-slate-500">{plan.tagline}</p>
+      {/* 3-Column MAC Service/Pricing Cards */}
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {plans.map((plan) => (
+          <article
+            key={plan.name}
+            className={`flex flex-col justify-between rounded-[1.5rem] bg-white p-8 transition-shadow hover:shadow-lg ${
+              plan.popular ? 'ring-2 ring-[#2563EB]' : 'border border-slate-200/80'
+            }`}
+          >
+            <div>
+              <div className="mb-6 flex items-center justify-between">
+                <span className={`h-3 w-3 rounded-full ${plan.dot}`} aria-hidden="true" />
+                <span className="tabular-nums text-xs font-semibold text-slate-500">
+                  {isAnnual ? 'Annual Billing' : 'Quarterly Billing'}
+                </span>
               </div>
 
-              <div className="mt-6 flex items-baseline gap-1">
-                <span className="text-xl font-bold text-[#0F172A]">₹</span>
+              <h3 className="text-2xl font-bold text-[#0F172A]">{plan.name}</h3>
+              <div className="mt-3 flex items-baseline gap-1">
+                <span className="text-lg font-bold text-[#0F172A]">₹</span>
                 <span className="tabular-nums text-4xl font-bold text-[#0F172A]">
                   {isAnnual ? plan.annual : plan.quarterly}
                 </span>
-                <span className="text-sm text-slate-500">/ student / month</span>
+                <span className="text-xs text-slate-500">/ student / mo</span>
               </div>
 
-              <p className="mt-1.5 border-b border-slate-200 pb-5 text-xs text-slate-500">
-                {isAnnual ? plan.annualNote : plan.quarterlyNote}
-              </p>
+              <p className="mt-4 text-sm leading-relaxed text-[#475569]">{plan.desc}</p>
+            </div>
 
-              <ul className="my-6 flex-1 space-y-3">
-                {plan.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" aria-hidden="true" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-
+            <div className="mt-8 flex items-center justify-end">
               <button
                 type="button"
                 onClick={() => onOpenDemo(plan.name)}
-                className={`w-full cursor-pointer rounded-full px-5 py-3 text-sm font-semibold transition-all ${
+                aria-label={`Select ${plan.name} plan`}
+                className={`grid h-12 w-16 cursor-pointer place-items-center rounded-full border transition-colors ${
                   plan.popular
-                    ? 'bg-[#2563EB] text-white shadow-sm hover:bg-[#1D4ED8]'
-                    : 'border border-slate-200 bg-white text-[#1E3A8A] hover:border-[#2563EB] hover:bg-[#EEF2FF]'
+                    ? 'border-[#2563EB] bg-[#2563EB] text-white hover:bg-[#1D4ED8]'
+                    : 'border-slate-300 bg-transparent text-[#0F172A] hover:bg-[#0F172A] hover:text-white'
                 }`}
               >
-                {plan.cta}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
-            </motion.article>
-          ))}
-        </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

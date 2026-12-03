@@ -1,4 +1,6 @@
+import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 interface FooterProps {
   onOpenDemo: (plan?: string) => void;
@@ -6,96 +8,125 @@ interface FooterProps {
 
 export function Footer({ onOpenDemo }: FooterProps) {
   const year = new Date().getFullYear();
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: FormEvent) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return;
+    setSubscribed(true);
+    setEmail('');
+  };
 
   return (
-    <footer className="border-t border-slate-200 bg-[#F8FAFC] pt-16 pb-10">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-slate-200 pb-12 sm:grid-cols-2 lg:grid-cols-6">
-          <div className="lg:col-span-2">
-            <Link to="/" className="inline-flex items-center" aria-label="UNIVENTRA Home">
-              <img
-                src="/assets/logos/Logo.svg"
-                alt="UNIVENTRA — Education. Administration. Connected."
-                className="h-9 w-auto object-contain"
+    <footer className="mx-auto max-w-(--container-page) px-5 pt-16 pb-8 md:px-10 lg:pt-[5.3125rem] xl:px-20">
+      <div className="grid gap-14 border-b border-slate-200 pb-12 xl:grid-cols-[minmax(0,22.5rem)_minmax(0,1fr)] xl:gap-16">
+        <div>
+          <Link to="/" className="inline-flex items-center" aria-label="UNIVENTRA Home">
+            <img
+              src="/assets/logos/Logo.svg"
+              alt="UNIVENTRA — Education. Administration. Connected."
+              className="h-9 w-auto object-contain"
+            />
+          </Link>
+          <p className="mt-4 text-sm leading-relaxed text-[#475569]">
+            Education. Administration. Connected. A multi-tenant cloud ERP by{' '}
+            <a
+              href="https://shanixdigitaltechnologies.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#0F172A] underline-offset-2 hover:text-[#2563EB] hover:underline"
+            >
+              Shanix Digital Technologies
+            </a>
+            .
+          </p>
+
+          {/* MAC Footer Newsletter / Updates Input */}
+          <form onSubmit={handleSubscribe} className="mt-6">
+            <label htmlFor="footer-email" className="mb-2 block text-xs font-semibold text-[#0F172A]">
+              Get campus ERP updates in your inbox
+            </label>
+            <div className="flex items-center rounded-full border border-slate-300 bg-white p-1">
+              <input
+                id="footer-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="principal@institution.edu.in"
+                className="w-full bg-transparent px-3.5 py-2 text-xs text-[#0F172A] focus:outline-none"
               />
-            </Link>
-            <p className="mt-4 text-sm font-semibold text-[#0F172A]">
-              Education. Administration. Connected.
-            </p>
-            <p className="mt-1.5 text-sm text-slate-500">
-              A Product by{' '}
-              <a
-                href="https://shanixdigitaltechnologies.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-slate-700 underline-offset-2 hover:text-[#1E3A8A] hover:underline"
+              <button
+                type="submit"
+                aria-label="Subscribe"
+                className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full bg-[#2563EB] text-white transition-colors hover:bg-[#1D4ED8]"
               >
-                Shanix Digital Technologies
-              </a>
-            </p>
-          </div>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            {subscribed && (
+              <p className="mt-2 text-xs font-semibold text-[#059669]">
+                Subscribed! We&apos;ll share UNIVENTRA release notes.
+              </p>
+            )}
+          </form>
+        </div>
 
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           <div>
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
-              Product Modules
-            </h4>
+            <h4 className="mb-4 text-sm font-bold text-[#0F172A]">Navigation</h4>
             <ul className="space-y-2.5 text-sm text-slate-600">
-              <li><Link to="/features" className="transition-colors hover:text-[#2563EB]">Online Admissions &amp; SIS</Link></li>
-              <li><Link to="/features" className="transition-colors hover:text-[#2563EB]">Biometric Attendance</Link></li>
-              <li><Link to="/features" className="transition-colors hover:text-[#2563EB]">CBSE &amp; CBCS Exams</Link></li>
-              <li><Link to="/features" className="transition-colors hover:text-[#2563EB]">UPI Fee &amp; HR Payroll</Link></li>
+              <li><Link to="/" className="hover:text-[#2563EB]">Home</Link></li>
+              <li><Link to="/features" className="hover:text-[#2563EB]">Modules</Link></li>
+              <li><Link to="/portals" className="hover:text-[#2563EB]">Portals</Link></li>
+              <li><Link to="/pricing" className="hover:text-[#2563EB]">Pricing</Link></li>
+              <li><Link to="/contact" className="hover:text-[#2563EB]">Contact</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
-              Portals
-            </h4>
+            <h4 className="mb-4 text-sm font-bold text-[#0F172A]">Modules</h4>
             <ul className="space-y-2.5 text-sm text-slate-600">
-              <li><Link to="/portals" className="transition-colors hover:text-[#2563EB]">Principal &amp; Admin</Link></li>
-              <li><Link to="/portals" className="transition-colors hover:text-[#2563EB]">Faculty &amp; HODs</Link></li>
-              <li><Link to="/portals" className="transition-colors hover:text-[#2563EB]">Parent &amp; Student App</Link></li>
-              <li><Link to="/login" className="transition-colors hover:text-[#2563EB]">Institution Login</Link></li>
+              <li><Link to="/features" className="hover:text-[#2563EB]">Admissions &amp; SIS</Link></li>
+              <li><Link to="/features" className="hover:text-[#2563EB]">Biometric Attendance</Link></li>
+              <li><Link to="/features" className="hover:text-[#2563EB]">CBSE &amp; CBCS Exams</Link></li>
+              <li><Link to="/features" className="hover:text-[#2563EB]">UPI Fee &amp; HR Payroll</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
-              Company
-            </h4>
+            <h4 className="mb-4 text-sm font-bold text-[#0F172A]">Portals</h4>
             <ul className="space-y-2.5 text-sm text-slate-600">
-              <li><Link to="/about" className="transition-colors hover:text-[#2563EB]">About UNIVENTRA</Link></li>
-              <li><Link to="/pricing" className="transition-colors hover:text-[#2563EB]">SaaS Pricing</Link></li>
-              <li><Link to="/contact" className="transition-colors hover:text-[#2563EB]">Contact &amp; Sales</Link></li>
+              <li><Link to="/portals" className="hover:text-[#2563EB]">Principal &amp; Admin</Link></li>
+              <li><Link to="/portals" className="hover:text-[#2563EB]">Faculty &amp; HODs</Link></li>
+              <li><Link to="/portals" className="hover:text-[#2563EB]">Parent &amp; Student</Link></li>
+              <li><Link to="/login" className="hover:text-[#2563EB]">Institution Login</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="mb-4 text-sm font-bold text-[#0F172A]">Legal &amp; Demo</h4>
+            <ul className="space-y-2.5 text-sm text-slate-600">
+              <li><Link to="/about" className="hover:text-[#2563EB]">About Shanix</Link></li>
+              <li><Link to="/privacy-policy" className="hover:text-[#2563EB]">Privacy Policy</Link></li>
+              <li><Link to="/terms" className="hover:text-[#2563EB]">Terms of Service</Link></li>
               <li>
                 <button
                   type="button"
                   onClick={() => onOpenDemo()}
-                  className="cursor-pointer transition-colors hover:text-[#2563EB]"
+                  className="cursor-pointer hover:text-[#2563EB]"
                 >
                   Book Live Demo
                 </button>
               </li>
             </ul>
           </div>
-
-          <div>
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
-              Legal &amp; Security
-            </h4>
-            <ul className="space-y-2.5 text-sm text-slate-600">
-              <li><Link to="/privacy-policy" className="transition-colors hover:text-[#2563EB]">Privacy Policy</Link></li>
-              <li><Link to="/terms" className="transition-colors hover:text-[#2563EB]">Terms of Service</Link></li>
-              <li><Link to="/about" className="transition-colors hover:text-[#2563EB]">Multi-Tenant Isolation</Link></li>
-              <li><Link to="/about" className="transition-colors hover:text-[#2563EB]">DPDP Act Readiness</Link></li>
-            </ul>
-          </div>
         </div>
+      </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-slate-500">
-          <p>&copy; {year} UNIVENTRA &bull; Shanix Digital Technologies. All rights reserved.</p>
-          <p>Engineered in India for Schools, Colleges, Universities &amp; Multi-Campus Trusts</p>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-6 text-xs text-slate-500">
+        <p>&copy; {year} UNIVENTRA &bull; Shanix Digital Technologies. All rights reserved.</p>
+        <p>Engineered in India for Schools, Colleges, Universities &amp; Multi-Campus Trusts</p>
       </div>
     </footer>
   );

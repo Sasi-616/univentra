@@ -1,5 +1,6 @@
-import { motion } from 'framer-motion';
-import { Quote } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 const testimonials = [
   {
@@ -7,7 +8,6 @@ const testimonials = [
       'Before UNIVENTRA, our accounts team spent three weeks every term reconciling cash counter receipts and bank transfers. With Razorpay UPI auto-sync, 94% of fees settle digitally with zero manual entries.',
     author: 'Dr. Rameshwar Rao',
     role: 'Principal, Vignan Public School (CBSE)',
-    location: 'Hyderabad • 3,200 Students',
     initials: 'RR',
   },
   {
@@ -15,7 +15,6 @@ const testimonials = [
       'Configuring Choice Based Credit System (CBCS) internal-external weightage and publishing SGPA transcripts used to be error-prone. UNIVENTRA automated hall tickets, moderation, and revaluation in one semester.',
     author: 'Prof. Anjali Deshpande',
     role: 'Controller of Examinations, Apex Institute of Technology',
-    location: 'Pune • 4,800 Students',
     initials: 'AD',
   },
   {
@@ -23,57 +22,70 @@ const testimonials = [
       'Managing four campuses under one trust meant logging into four different legacy tools. Now our trustees switch campuses in one click and review consolidated daily collections on mobile.',
     author: 'Suresh Menon',
     role: 'Managing Trustee, Bharath Educational Group',
-    location: 'Bengaluru • 4 Campuses',
     initials: 'SM',
   },
 ];
 
 export function Testimonials() {
-  return (
-    <section id="testimonials" className="border-t border-slate-200/70 bg-[#F8FAFC] py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-14 max-w-2xl text-center">
-          <span className="mb-3 inline-block rounded-full bg-[#EEF2FF] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
-            Institutional Proof
-          </span>
-          <h2 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
-            Trusted by Academic Leaders Across India
-          </h2>
-          <p className="mt-3.5 text-base text-[#475569] sm:text-lg">
-            See how principals, exam controllers, and trustees run calmer, audit-ready campuses with UNIVENTRA.
-          </p>
-        </div>
+  const [index, setIndex] = useState(0);
+  const prev = () => setIndex((i) => (i - 1 + testimonials.length) % testimonials.length);
+  const next = () => setIndex((i) => (i + 1) % testimonials.length);
+  const current = testimonials[index];
 
-        <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
-          {testimonials.map((t, idx) => (
-            <motion.article
-              key={t.author}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-xs"
-            >
-              <div className="mb-4 grid h-9 w-9 place-items-center rounded-lg bg-[#EEF2FF] text-[#1E3A8A]">
-                <Quote className="h-4 w-4" aria-hidden="true" />
+  return (
+    <section
+      id="testimonials"
+      className="mx-auto max-w-(--container-page) px-5 py-16 md:px-10 lg:pt-[6.25rem] lg:pb-24 xl:px-20"
+      aria-roledescription="carousel"
+      aria-label="What institutional leaders say"
+    >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current.author}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2 }}
+        >
+          <blockquote className="text-2xl font-medium leading-snug tracking-[-0.02em] text-[#0F172A] sm:text-3xl lg:text-[2.25rem]">
+            &ldquo; {current.quote}&rdquo;
+          </blockquote>
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
+            <div className="flex items-center gap-4">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#1E3A8A] text-sm font-bold text-white">
+                {current.initials}
               </div>
-              <p className="mb-6 flex-1 text-sm leading-relaxed text-[#475569] sm:text-[15px]">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-              <div className="flex items-center gap-3 border-t border-slate-100 pt-4">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#1E3A8A] text-xs font-bold text-white">
-                  {t.initials}
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-[#0F172A]">{t.author}</div>
-                  <div className="text-xs text-slate-500">{t.role}</div>
-                  <div className="text-[11px] font-semibold text-[#2563EB]">{t.location}</div>
-                </div>
+              <div>
+                <div className="text-base font-bold text-[#0F172A]">{current.author}</div>
+                <div className="text-sm text-slate-500">{current.role}</div>
               </div>
-            </motion.article>
-          ))}
-        </div>
-      </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Previous testimonial"
+                className="grid h-12 w-16 cursor-pointer place-items-center rounded-full border border-slate-300 bg-transparent text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <span className="tabular-nums text-sm font-semibold text-slate-500">
+                <strong className="text-[#0F172A]">0{index + 1}</strong> / 0{testimonials.length}
+              </span>
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Next testimonial"
+                className="grid h-12 w-16 cursor-pointer place-items-center rounded-full bg-[#0F172A] text-white transition-colors hover:bg-[#2563EB]"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
     </section>
   );
 }

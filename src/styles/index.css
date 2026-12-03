@@ -13,8 +13,11 @@
   --color-semantic-crimson: #DC2626;
 
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --container-page: 90rem;
+  --container-panel: 87.5rem;
 }
 
 @layer base {
@@ -23,13 +26,13 @@
     scroll-padding-top: 84px;
     font-family: var(--font-sans);
     color: #475569;
-    background-color: #FFFFFF;
+    background-color: #F4F4F4;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     color: #0F172A;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
   }
 
   :focus-visible {
@@ -41,6 +44,12 @@
 .tabular-nums {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* MAC-style dark/indigo floating panel */
+.panel-dark {
+  background: radial-gradient(110% 100% at 15% 0%, #1E3A8A 0%, #0F172A 65%, #090F1F 100%);
+  color: #FFFFFF;
 }
 
 /* Native <dialog> scroll containment */
