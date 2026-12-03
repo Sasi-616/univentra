@@ -49,8 +49,8 @@ export function CorePillars({ onOpenDemo }: CorePillarsProps) {
         </div>
 
         {/* Right Showcase Card with Protruding Bottom-Right Circular Play Button */}
-        <div className="relative pb-4 pr-4">
-          <div className="flex h-full min-h-[240px] flex-col items-center justify-center rounded-[2rem] bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#1E3A8A] p-8 text-center text-white sm:p-12">
+        <div className="relative">
+          <div className="flex h-full min-h-[250px] flex-col items-center justify-center rounded-[2rem] bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#1E3A8A] p-8 text-center text-white sm:p-12">
             <h3 className="text-2xl font-bold tracking-[0.28em] text-white sm:text-3xl lg:text-4xl">
               HOW WE DEPLOY
             </h3>
@@ -59,12 +59,12 @@ export function CorePillars({ onOpenDemo }: CorePillarsProps) {
             </p>
           </div>
 
-          {/* Protruding Circular Button (Exact MAC Overlap) */}
+          {/* Protruding Circular Button (Aligned flush with corner) */}
           <button
             type="button"
             onClick={() => onOpenDemo?.()}
             aria-label="Watch walkthrough or book demo"
-            className="absolute right-0 bottom-0 grid h-20 w-20 cursor-pointer place-items-center rounded-full bg-[#2563EB] text-white shadow-xl ring-8 ring-[#F4F4F4] transition-transform hover:scale-105 hover:bg-[#1D4ED8]"
+            className="absolute -right-2 -bottom-2 grid h-20 w-20 cursor-pointer place-items-center rounded-full bg-[#2563EB] text-white shadow-xl ring-[10px] ring-[#F4F4F4] transition-transform hover:scale-105 hover:bg-[#1D4ED8]"
           >
             <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
           </button>

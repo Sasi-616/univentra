@@ -141,9 +141,9 @@ export function Hero({ onOpenDemo }: HeroProps) {
           </div>
         </div>
 
-        {/* Bottom Row: MAC Wide Dark Card with 3 Rising Vertical Bars */}
-        <div className="panel-dark flex flex-col justify-between gap-6 rounded-[1.5rem] p-7 sm:flex-row sm:items-end">
-          <div className="max-w-xs">
+        {/* Bottom Row: MAC Wide Dark Card with 3 Rising Vertical Bars Flush to Bottom */}
+        <div className="panel-dark flex flex-col justify-between gap-6 overflow-hidden rounded-[1.5rem] px-7 pt-7 pb-0 sm:flex-row sm:items-end">
+          <div className="max-w-xs pb-7">
             <div className="mb-3 flex items-center gap-2.5">
               <span className="h-0.5 w-8 bg-white/70" aria-hidden="true" />
               <span className="text-xs font-medium text-blue-200">
@@ -155,11 +155,11 @@ export function Hero({ onOpenDemo }: HeroProps) {
             </h2>
           </div>
 
-          {/* 3 Rising Bars (Exact MAC Hero Bottom Graphic) */}
-          <div className="flex items-end gap-2.5 self-start sm:self-end" aria-hidden="true">
-            <span className="h-10 w-6 rounded-t-md bg-[#1E40AF]" />
-            <span className="h-16 w-6 rounded-t-md bg-[#3B82F6]" />
-            <span className="h-24 w-6 rounded-t-md bg-[#60A5FA]" />
+          {/* 3 Rising Bars Flush to Bottom Edge (Exact MAC Hero Bottom Graphic) */}
+          <div className="flex items-end gap-3 self-end pt-4" aria-hidden="true">
+            <span className="h-14 w-7 rounded-t-md bg-[#1E40AF]" />
+            <span className="h-22 w-7 rounded-t-md bg-[#3B82F6]" />
+            <span className="h-32 w-7 rounded-t-md bg-[#60A5FA]" />
           </div>
         </div>
       </motion.div>
