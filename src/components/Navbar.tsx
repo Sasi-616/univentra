@@ -72,6 +72,7 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
         </Link>
 
         <nav className="hidden items-center gap-8 xl:flex" aria-label="Main">
+            {/* Modules Mega-Menu */}
             <div
               className="relative"
               onMouseEnter={() => setOpenMenu('modules')}
@@ -81,7 +82,7 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
                 type="button"
                 aria-expanded={openMenu === 'modules'}
                 onClick={() => setOpenMenu(openMenu === 'modules' ? null : 'modules')}
-                className="flex cursor-pointer items-center gap-2 py-2 text-base font-medium tracking-[-0.02em] whitespace-nowrap text-[#0F172A] transition-colors hover:text-[#2563EB]"
+                className="relative flex cursor-pointer items-center gap-2 py-2 text-base font-medium tracking-[-0.02em] whitespace-nowrap text-[#0F172A] transition-colors hover:text-[#2563EB]"
               >
                 Modules
                 <ChevronDown
@@ -90,46 +91,67 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
                   }`}
                   aria-hidden="true"
                 />
+                {openMenu === 'modules' && (
+                  <span
+                    className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#2563EB]"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
 
               <AnimatePresence>
                 {openMenu === 'modules' && (
                   <motion.div
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
+                    exit={{ opacity: 0, y: 10 }}
                     transition={{ duration: 0.16 }}
-                    className="absolute top-full left-0 z-50 mt-1 w-[540px] rounded-2xl border border-slate-200 bg-white p-3 shadow-xl"
+                    className="absolute top-full left-0 z-50 mt-2 w-[620px] rounded-[1.75rem] border border-slate-200/80 bg-white p-4 shadow-2xl"
                   >
-                    <div className="grid grid-cols-2 gap-1">
+                    <div className="grid grid-cols-2 gap-2">
                       {modulesMenu.map(({ icon: Icon, title, sub, to }) => (
                         <Link
                           key={title}
                           to={to}
                           onClick={() => setOpenMenu(null)}
-                          className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50"
+                          className="flex items-start gap-3.5 rounded-2xl p-3.5 transition-colors hover:bg-slate-50"
                         >
-                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#EEF2FF] text-[#1E3A8A]">
+                          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#EEF2FF] text-[#1E3A8A]">
                             <Icon className="h-5 w-5" aria-hidden="true" />
                           </span>
                           <span className="min-w-0 grow">
-                            <span className="block text-sm font-semibold tracking-[-0.02em] text-[#0F172A]">
+                            <span className="block text-[15px] font-bold tracking-[-0.02em] text-[#0F172A]">
                               {title}
                             </span>
-                            <span className="mt-0.5 block text-xs text-slate-500">{sub}</span>
+                            <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
+                              {sub}
+                            </span>
                           </span>
-                          <ArrowRight
-                            className="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]"
-                            aria-hidden="true"
-                          />
                         </Link>
                       ))}
                     </div>
+
+                    <Link
+                      to="/features"
+                      onClick={() => setOpenMenu(null)}
+                      className="mt-3 flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-5 py-4 text-white transition-opacity hover:opacity-95"
+                    >
+                      <div>
+                        <div className="text-sm font-bold text-white">Explore All 18+ Modules</div>
+                        <div className="mt-0.5 text-xs text-blue-100/85">
+                          One connected ERP. Zero spreadsheets. Built for Indian campuses.
+                        </div>
+                      </div>
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#2563EB] text-white">
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </Link>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
 
+            {/* Portals Mega-Menu */}
             <div
               className="relative"
               onMouseEnter={() => setOpenMenu('portals')}
@@ -139,7 +161,7 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
                 type="button"
                 aria-expanded={openMenu === 'portals'}
                 onClick={() => setOpenMenu(openMenu === 'portals' ? null : 'portals')}
-                className="flex cursor-pointer items-center gap-2 py-2 text-base font-medium tracking-[-0.02em] whitespace-nowrap text-[#0F172A] transition-colors hover:text-[#2563EB]"
+                className="relative flex cursor-pointer items-center gap-2 py-2 text-base font-medium tracking-[-0.02em] whitespace-nowrap text-[#0F172A] transition-colors hover:text-[#2563EB]"
               >
                 Portals
                 <ChevronDown
@@ -148,41 +170,61 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
                   }`}
                   aria-hidden="true"
                 />
+                {openMenu === 'portals' && (
+                  <span
+                    className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#2563EB]"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
 
               <AnimatePresence>
                 {openMenu === 'portals' && (
                   <motion.div
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
+                    exit={{ opacity: 0, y: 10 }}
                     transition={{ duration: 0.16 }}
-                    className="absolute top-full left-0 z-50 mt-1 w-[540px] rounded-2xl border border-slate-200 bg-white p-3 shadow-xl"
+                    className="absolute top-full left-0 z-50 mt-2 w-[620px] rounded-[1.75rem] border border-slate-200/80 bg-white p-4 shadow-2xl"
                   >
-                    <div className="grid grid-cols-2 gap-1">
+                    <div className="grid grid-cols-2 gap-2">
                       {portalsMenu.map(({ icon: Icon, title, sub, to }) => (
                         <Link
                           key={title}
                           to={to}
                           onClick={() => setOpenMenu(null)}
-                          className="group flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-slate-50"
+                          className="flex items-start gap-3.5 rounded-2xl p-3.5 transition-colors hover:bg-slate-50"
                         >
-                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#EEF2FF] text-[#1E3A8A]">
+                          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#EEF2FF] text-[#1E3A8A]">
                             <Icon className="h-5 w-5" aria-hidden="true" />
                           </span>
                           <span className="min-w-0 grow">
-                            <span className="block text-sm font-semibold tracking-[-0.02em] text-[#0F172A]">
+                            <span className="block text-[15px] font-bold tracking-[-0.02em] text-[#0F172A]">
                               {title}
                             </span>
-                            <span className="mt-0.5 block text-xs text-slate-500">{sub}</span>
+                            <span className="mt-0.5 block text-xs leading-relaxed text-slate-500">
+                              {sub}
+                            </span>
                           </span>
-                          <ArrowRight
-                            className="h-4 w-4 shrink-0 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-[#2563EB]"
-                            aria-hidden="true"
-                          />
                         </Link>
                       ))}
                     </div>
+
+                    <Link
+                      to="/portals"
+                      onClick={() => setOpenMenu(null)}
+                      className="mt-3 flex items-center justify-between gap-4 rounded-2xl bg-gradient-to-r from-[#0F172A] to-[#1E3A8A] px-5 py-4 text-white transition-opacity hover:opacity-95"
+                    >
+                      <div>
+                        <div className="text-sm font-bold text-white">Explore All 6 Role Portals</div>
+                        <div className="mt-0.5 text-xs text-blue-100/85">
+                          Tailored workspaces for Admin, Faculty, Student, Parent &amp; Trust.
+                        </div>
+                      </div>
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#2563EB] text-white">
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </Link>
                   </motion.div>
                 )}
               </AnimatePresence>
