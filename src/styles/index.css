@@ -46,6 +46,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* MAC-style dark/indigo floating panel */
 .panel-dark {
   background: radial-gradient(110% 100% at 15% 0%, #1E3A8A 0%, #0F172A 65%, #090F1F 100%);

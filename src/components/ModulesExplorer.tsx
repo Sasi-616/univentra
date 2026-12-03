@@ -66,7 +66,7 @@ export function ModulesExplorer() {
         </div>
 
         {/* MAC Horizontal Showcase Strip: 1st Card is a Perfect Circle + Rounded Rectangle Cards */}
-        <div className="flex flex-col items-center gap-6 lg:flex-row lg:items-stretch lg:overflow-x-auto lg:pb-2">
+        <div className="no-scrollbar flex flex-col items-center gap-6 lg:flex-row lg:items-stretch lg:overflow-x-auto lg:pb-2">
           {/* Card 1: Perfect Circle with Centered Circular "See Details" Button */}
           <div className="relative flex h-[310px] w-[310px] shrink-0 items-center justify-center rounded-full border-4 border-white/15 bg-gradient-to-br from-[#1E3A8A] via-[#172554] to-[#0F172A] p-6 text-center shadow-xl sm:h-[340px] sm:w-[340px]">
             <Link
