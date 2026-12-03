@@ -264,13 +264,12 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
 
         {/* Right Actions (Exact MAC Outlined Pill + Circular Dark Button) */}
         <div className="flex shrink-0 items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => onOpenDemo()}
-            className="hidden cursor-pointer items-center justify-center rounded-full border border-[#0F172A] bg-transparent px-6 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white sm:inline-flex"
+          <Link
+            to="/contact"
+            className="hidden items-center justify-center rounded-full border border-[#0F172A] bg-transparent px-6 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white sm:inline-flex"
           >
             Get started
-          </button>
+          </Link>
           <Link
             to="/login"
             aria-label="Institution Login"

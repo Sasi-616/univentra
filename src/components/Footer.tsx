@@ -138,15 +138,15 @@ export function Footer({ onOpenDemo }: FooterProps) {
             <ul className="space-y-3 text-sm text-slate-600">
               <li className="flex items-start gap-2">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
-                <span>Mon&ndash;Sat &bull; 9:30 AM IST</span>
+                <span className="tabular-nums">+91 93468 17013</span>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
-                <span>hello@univentra.in</span>
+                <span className="break-all">office@shanixdigitaltechnologies.in</span>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
-                <span>Shanix Digital Technologies, India</span>
+                <span>Andhra Pradesh, India</span>
               </li>
             </ul>
           </div>

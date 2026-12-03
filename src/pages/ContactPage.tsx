@@ -1,14 +1,14 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Loader2, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Check, Loader2 } from 'lucide-react';
 
 export function ContactPage() {
+  const [fullName, setFullName] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [email, setEmail] = useState('');
   const [institutionName, setInstitutionName] = useState('');
   const [institutionType, setInstitutionType] = useState('');
   const [studentStrength, setStudentStrength] = useState('');
-  const [contactName, setContactName] = useState('');
-  const [contactRole, setContactRole] = useState('');
-  const [phoneNumber, setPhoneNumber] = useState('');
-  const [officialEmail, setOfficialEmail] = useState('');
+  const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [bookingId, setBookingId] = useState('');
@@ -17,16 +17,16 @@ export function ContactPage() {
     e.preventDefault();
     setErrorMsg('');
 
-    if (institutionName.trim().length < 3 || !institutionType || !studentStrength || contactName.trim().length < 2) {
-      setErrorMsg('Please complete all required institution and contact fields.');
+    if (fullName.trim().length < 2 || institutionName.trim().length < 3 || !institutionType || !studentStrength) {
+      setErrorMsg('Please complete all required fields.');
       return;
     }
     if (!/^[6-9]\d{9}$/.test(phoneNumber.trim())) {
       setErrorMsg('Please enter a valid 10-digit Indian mobile number.');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(officialEmail.trim())) {
-      setErrorMsg('Please enter a valid official email address.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorMsg('Please enter a valid email address.');
       return;
     }
 
@@ -39,11 +39,11 @@ export function ContactPage() {
           institutionName: institutionName.trim(),
           institutionType,
           studentStrength,
-          contactName: contactName.trim(),
-          contactRole: contactRole.trim() || 'Principal / Director',
+          contactName: fullName.trim(),
+          contactRole: message.trim() || 'Get Started Enquiry',
           phoneNumber: phoneNumber.trim(),
-          officialEmail: officialEmail.trim(),
-          selectedPlan: 'Consultation Page',
+          officialEmail: email.trim(),
+          selectedPlan: 'Get Started Page',
         }),
       });
       const json = await res.json();
@@ -57,158 +57,196 @@ export function ContactPage() {
   };
 
   return (
-    <section className="bg-slate-50 py-16 sm:py-24">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          <div>
-            <span className="mb-3 inline-block rounded-full bg-brand-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
-              Schedule a Walkthrough
-            </span>
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Talk to a UNIVENTRA Education ERP Specialist
-            </h1>
-            <p className="mt-4 text-base text-slate-600">
-              Share your institution's academic framework and student strength. We'll prepare a tailored 20-minute live walkthrough of UNIVENTRA for your leadership team.
-            </p>
+    <section className="mx-auto max-w-(--container-page) px-5 py-12 md:px-10 lg:py-20 xl:px-20">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-14">
+        {/* Left Column — Exact Reference Layout */}
+        <div>
+          <span className="mb-3 inline-block text-xs font-bold uppercase tracking-widest text-[#2563EB]">
+            CONTACT US
+          </span>
+          <h1 className="text-4xl font-bold tracking-[-0.03em] text-[#0F172A] leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
+            Let&apos;s Modernize Your Campus Together.
+          </h1>
+          <p className="mt-5 max-w-md text-base leading-relaxed text-[#475569]">
+            Fill out the enquiry form and our team at Shanix Digital Technologies will respond within 24 hours with a personalized UNIVENTRA plan.
+          </p>
 
-            <div className="mt-8 space-y-4">
-              <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-4">
-                <Mail className="mt-0.5 h-5 w-5 text-brand-900" aria-hidden="true" />
-                <div>
-                  <div className="text-sm font-bold text-slate-900">Institutional Sales &amp; Demos</div>
-                  <div className="text-sm text-slate-600">hello@univentra.in &bull; Shanix Digital Technologies</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-4">
-                <Phone className="mt-0.5 h-5 w-5 text-brand-900" aria-hidden="true" />
-                <div>
-                  <div className="text-sm font-bold text-slate-900">Onboarding &amp; Implementation Desk</div>
-                  <div className="text-sm text-slate-600">Mon&ndash;Sat &bull; 9:30 AM to 6:30 PM IST</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-4">
-                <MapPin className="mt-0.5 h-5 w-5 text-brand-900" aria-hidden="true" />
-                <div>
-                  <div className="text-sm font-bold text-slate-900">Engineering &amp; Operations</div>
-                  <div className="text-sm text-slate-600">India &bull; Serving Schools, Colleges &amp; Multi-Campus Trusts</div>
-                </div>
+          <div className="mt-9 space-y-4">
+            <div className="rounded-2xl bg-white px-6 py-5 shadow-2xs">
+              <div className="text-xs font-medium text-slate-500">Email</div>
+              <a
+                href="mailto:office@shanixdigitaltechnologies.in"
+                className="mt-1 block text-base font-bold text-[#0F172A] hover:text-[#2563EB]"
+              >
+                office@shanixdigitaltechnologies.in
+              </a>
+            </div>
+
+            <div className="rounded-2xl bg-white px-6 py-5 shadow-2xs">
+              <div className="text-xs font-medium text-slate-500">Phone</div>
+              <a
+                href="tel:+919346817013"
+                className="tabular-nums mt-1 block text-base font-bold text-[#0F172A] hover:text-[#2563EB]"
+              >
+                +91 93468 17013
+              </a>
+            </div>
+
+            <div className="rounded-2xl bg-white px-6 py-5 shadow-2xs">
+              <div className="text-xs font-medium text-slate-500">Location</div>
+              <div className="mt-1 text-base font-bold text-[#0F172A]">
+                Andhra Pradesh, India
               </div>
             </div>
           </div>
+        </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
-            {bookingId ? (
-              <div className="py-8 text-center">
-                <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-semantic-emerald">
-                  <Check className="h-7 w-7" aria-hidden="true" />
-                </div>
-                <h2 className="mb-2 text-2xl font-bold text-slate-900">Consultation Scheduled</h2>
-                <p className="text-sm text-slate-600">
-                  Reference ID <strong className="tabular-nums text-brand-900">{bookingId}</strong> has been logged. Our specialist will reach out shortly.
-                </p>
+        {/* Right Column — White Rounded-[2rem] Enquiry Card */}
+        <div className="rounded-[2rem] bg-white p-7 shadow-2xs sm:p-10">
+          {bookingId ? (
+            <div className="py-12 text-center">
+              <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-[#059669]">
+                <Check className="h-7 w-7" aria-hidden="true" />
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                <h2 className="mb-2 text-xl font-bold text-slate-900">Book Your Live Demo</h2>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="sm:col-span-2">
-                    <label className="mb-1 block text-xs font-semibold text-slate-900">Institution Name *</label>
-                    <input
-                      type="text"
-                      value={institutionName}
-                      onChange={(e) => setInstitutionName(e.target.value)}
-                      placeholder="e.g., Vignan Public School"
-                      className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-900">Institution Type *</label>
-                    <select
-                      value={institutionType}
-                      onChange={(e) => setInstitutionType(e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
-                    >
-                      <option value="">Select type...</option>
-                      <option value="School">School (CBSE / ICSE / State)</option>
-                      <option value="College">Degree / Engineering College</option>
-                      <option value="University">Autonomous University</option>
-                      <option value="Group">Multi-Campus Group</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-900">Student Strength *</label>
-                    <select
-                      value={studentStrength}
-                      onChange={(e) => setStudentStrength(e.target.value)}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
-                    >
-                      <option value="">Select strength...</option>
-                      <option value="Up to 500">Up to 500</option>
-                      <option value="500 – 1,500">500 – 1,500</option>
-                      <option value="1,500 – 5,000">1,500 – 5,000</option>
-                      <option value="5,000+">5,000+ (Multi-Campus)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-900">Contact Name *</label>
-                    <input
-                      type="text"
-                      value={contactName}
-                      onChange={(e) => setContactName(e.target.value)}
-                      placeholder="Full Name"
-                      className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-900">Role / Designation</label>
-                    <input
-                      type="text"
-                      value={contactRole}
-                      onChange={(e) => setContactRole(e.target.value)}
-                      placeholder="Principal / Director"
-                      className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-900">Phone / WhatsApp *</label>
-                    <input
-                      type="tel"
-                      maxLength={10}
-                      value={phoneNumber}
-                      onChange={(e) => setPhoneNumber(e.target.value)}
-                      placeholder="9876543210"
-                      className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-900">Official Email *</label>
-                    <input
-                      type="email"
-                      value={officialEmail}
-                      onChange={(e) => setOfficialEmail(e.target.value)}
-                      placeholder="admin@institution.edu.in"
-                      className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none"
-                    />
-                  </div>
+              <h2 className="mb-2 text-2xl font-bold text-[#0F172A]">Enquiry Received</h2>
+              <p className="text-sm text-slate-600">
+                Reference ID <strong className="tabular-nums text-[#1E3A8A]">{bookingId}</strong> has been logged. Our team will reach out within 24 hours.
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <h2 className="text-2xl font-bold tracking-[-0.02em] text-[#0F172A]">
+                Send Us an Enquiry
+              </h2>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="c-name" className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                    Full Name *
+                  </label>
+                  <input
+                    id="c-name"
+                    type="text"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Your full name"
+                    className="w-full rounded-xl bg-[#F4F4F4] px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                  />
                 </div>
 
-                {errorMsg && (
-                  <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-semantic-crimson">
-                    {errorMsg}
-                  </div>
-                )}
+                <div>
+                  <label htmlFor="c-phone" className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                    Phone Number *
+                  </label>
+                  <input
+                    id="c-phone"
+                    type="tel"
+                    maxLength={10}
+                    value={phoneNumber}
+                    onChange={(e) => setPhoneNumber(e.target.value)}
+                    placeholder="9346817013"
+                    className="w-full rounded-xl bg-[#F4F4F4] px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                  />
+                </div>
 
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700-cta disabled:opacity-65"
-                >
+                <div>
+                  <label htmlFor="c-email" className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                    Email Address *
+                  </label>
+                  <input
+                    id="c-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@institution.edu.in"
+                    className="w-full rounded-xl bg-[#F4F4F4] px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="c-inst" className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                    Institution Name *
+                  </label>
+                  <input
+                    id="c-inst"
+                    type="text"
+                    value={institutionName}
+                    onChange={(e) => setInstitutionName(e.target.value)}
+                    placeholder="Your school / college"
+                    className="w-full rounded-xl bg-[#F4F4F4] px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="c-type" className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                    Institution Type *
+                  </label>
+                  <select
+                    id="c-type"
+                    value={institutionType}
+                    onChange={(e) => setInstitutionType(e.target.value)}
+                    className="w-full rounded-xl bg-[#F4F4F4] px-4 py-3 text-sm text-[#0F172A] focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                  >
+                    <option value="">— Select Institution —</option>
+                    <option value="School">School (CBSE / ICSE / State)</option>
+                    <option value="College">Degree / Engineering College</option>
+                    <option value="University">Autonomous University</option>
+                    <option value="Group">Multi-Campus Trust / Group</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="c-strength" className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                    Student Strength *
+                  </label>
+                  <select
+                    id="c-strength"
+                    value={studentStrength}
+                    onChange={(e) => setStudentStrength(e.target.value)}
+                    className="w-full rounded-xl bg-[#F4F4F4] px-4 py-3 text-sm text-[#0F172A] focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                  >
+                    <option value="">— Select strength —</option>
+                    <option value="Up to 500">Up to 500 students</option>
+                    <option value="500 – 1,500">500 – 1,500 students</option>
+                    <option value="1,500 – 5,000">1,500 – 5,000 students</option>
+                    <option value="5,000+">5,000+ students</option>
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label htmlFor="c-msg" className="mb-1.5 block text-xs font-semibold text-[#0F172A]">
+                    Tell Us About Your Campus Requirements *
+                  </label>
+                  <textarea
+                    id="c-msg"
+                    rows={4}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Share your modules, timeline, and campus count..."
+                    className="w-full rounded-xl bg-[#F4F4F4] px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {errorMsg && (
+                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs font-medium text-[#DC2626]">
+                  {errorMsg}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="flex w-full cursor-pointer items-center justify-between rounded-full bg-[#0F172A] px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#2563EB] disabled:opacity-65"
+              >
+                <span className="flex items-center gap-2">
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                  {submitting ? 'Submitting...' : 'Request Institutional Demo'}
-                </button>
-              </form>
-            )}
-          </div>
+                  {submitting ? 'Sending Enquiry...' : 'Send Enquiry to UNIVENTRA Team'}
+                </span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </section>
