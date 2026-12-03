@@ -81,7 +81,7 @@ export function Hero({ onOpenDemo }: HeroProps) {
       >
         {/* Top Row: 2 Cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {/* Top-Left: MAC Quarter-Circle Arch Card + Overlapping Circular Trend Badge */}
+          {/* Top-Left: MAC Quarter-Circle Arch Photo Card + Overlapping Circular Trend Badge */}
           <div className="relative pt-3 pr-3">
             {/* Overlapping Circular Badge */}
             <div
@@ -91,16 +91,17 @@ export function Hero({ onOpenDemo }: HeroProps) {
               <TrendingUp className="h-6 w-6" />
             </div>
 
-            <div className="flex h-full min-h-[210px] flex-col justify-end rounded-tl-[8.5rem] rounded-tr-[1.5rem] rounded-b-[1.5rem] bg-gradient-to-br from-[#1E3A8A] via-[#1E40AF] to-[#2563EB] p-6 text-white shadow-md">
-              <span className="mb-2 inline-block self-start rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-blue-100">
-                {current.tag}
-              </span>
-              <div className="text-lg font-bold leading-snug text-white">
-                Multi-Tenant Cloud ERP
+            <div className="relative h-full min-h-[220px] overflow-hidden rounded-tl-[8.5rem] rounded-tr-[1.5rem] rounded-b-[1.5rem] bg-[#1E3A8A] shadow-md">
+              <img
+                src="/assets/multitenenterp.jpg"
+                alt="UNIVENTRA Multi-Tenant Cloud ERP"
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/35 to-transparent p-5">
+                <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-blue-100 backdrop-blur-xs">
+                  {current.tag}
+                </span>
               </div>
-              <p className="mt-1 text-xs text-blue-100/90">
-                Razorpay UPI &amp; WhatsApp API synced live
-              </p>
             </div>
           </div>
 
