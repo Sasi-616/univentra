@@ -14,6 +14,7 @@ import {
   Users,
   Building2,
   BookOpen,
+  Bell,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -72,7 +73,6 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
           </Link>
 
           <nav className="ms-[3.25rem] hidden items-center gap-7 xl:flex" aria-label="Main">
-            {/* Modules Mega-Menu */}
             <div
               className="relative"
               onMouseEnter={() => setOpenMenu('modules')}
@@ -131,7 +131,6 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
               </AnimatePresence>
             </div>
 
-            {/* Portals Mega-Menu */}
             <div
               className="relative"
               onMouseEnter={() => setOpenMenu('portals')}
@@ -223,21 +222,23 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
           </nav>
         </div>
 
-        {/* Right Actions */}
-        <div className="flex shrink-0 items-center gap-3">
-          <Link
-            to="/login"
-            className="hidden rounded-full px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-white xl:inline-flex"
-          >
-            Institution Login
-          </Link>
+        {/* Right Actions (Exact MAC Outlined Pill + Circular Dark Button) */}
+        <div className="flex shrink-0 items-center gap-2.5">
           <button
             type="button"
             onClick={() => onOpenDemo()}
-            className="hidden cursor-pointer items-center justify-center rounded-full border border-[#0F172A] bg-[#0F172A] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#2563EB] hover:bg-[#2563EB] sm:inline-flex"
+            className="hidden cursor-pointer items-center justify-center rounded-full border border-[#0F172A] bg-transparent px-6 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white sm:inline-flex"
           >
             Get started
           </button>
+          <Link
+            to="/login"
+            aria-label="Institution Login"
+            title="Institution Login"
+            className="hidden h-10 w-10 items-center justify-center rounded-full bg-[#0F172A] text-white transition-colors hover:bg-[#2563EB] xl:inline-flex"
+          >
+            <Bell className="h-4 w-4" aria-hidden="true" />
+          </Link>
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}

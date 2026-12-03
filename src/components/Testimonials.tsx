@@ -24,6 +24,20 @@ const testimonials = [
     role: 'Managing Trustee, Bharath Educational Group',
     initials: 'SM',
   },
+  {
+    quote:
+      'Linking our eSSL biometric gates directly to parent WhatsApp alerts eliminated morning attendance calls completely. Parents trust the transparency from day one.',
+    author: 'Fr. Thomas Kurian',
+    role: 'Director, St. Xavier Academy (ICSE)',
+    initials: 'TK',
+  },
+  {
+    quote:
+      'Data migration from our 12-year-old Excel and Tally setup took less than 48 hours. UNIVENTRA gave our non-teaching staff a calm, audit-ready workflow.',
+    author: 'Meenakshi Sundaram',
+    role: 'Registrar, Sri Venkateswara Degree College',
+    initials: 'MS',
+  },
 ];
 
 export function Testimonials() {
@@ -67,12 +81,12 @@ export function Testimonials() {
                 type="button"
                 onClick={prev}
                 aria-label="Previous testimonial"
-                className="grid h-12 w-16 cursor-pointer place-items-center rounded-full border border-slate-300 bg-transparent text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white"
+                className="grid h-12 w-16 cursor-pointer place-items-center rounded-full border border-[#0F172A]/30 bg-transparent text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
               <span className="tabular-nums text-sm font-semibold text-slate-500">
-                <strong className="text-[#0F172A]">0{index + 1}</strong> / 0{testimonials.length}
+                <strong className="text-[#0F172A] underline underline-offset-4">0{index + 1}</strong> / 0{testimonials.length}
               </span>
               <button
                 type="button"

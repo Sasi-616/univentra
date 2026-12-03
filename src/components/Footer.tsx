@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail, Phone, MapPin } from 'lucide-react';
 
 interface FooterProps {
   onOpenDemo: (plan?: string) => void;
@@ -42,7 +42,7 @@ export function Footer({ onOpenDemo }: FooterProps) {
             .
           </p>
 
-          {/* MAC Footer Newsletter / Updates Input */}
+          {/* MAC Footer Newsletter Input with Dark Circle Submit Button */}
           <form onSubmit={handleSubscribe} className="mt-6">
             <label htmlFor="footer-email" className="mb-2 block text-xs font-semibold text-[#0F172A]">
               Get campus ERP updates in your inbox
@@ -59,7 +59,7 @@ export function Footer({ onOpenDemo }: FooterProps) {
               <button
                 type="submit"
                 aria-label="Subscribe"
-                className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full bg-[#2563EB] text-white transition-colors hover:bg-[#1D4ED8]"
+                className="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full bg-[#0F172A] text-white transition-colors hover:bg-[#2563EB]"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -70,6 +70,27 @@ export function Footer({ onOpenDemo }: FooterProps) {
               </p>
             )}
           </form>
+
+          {/* 4 Circular White Social Icon Buttons (Exact MAC Footer Row) */}
+          <div className="mt-6 flex items-center gap-2.5">
+            {[
+              { label: 'Facebook', text: 'f', href: 'https://shanixdigitaltechnologies.in' },
+              { label: 'X / Twitter', text: '𝕏', href: 'https://shanixdigitaltechnologies.in' },
+              { label: 'LinkedIn', text: 'in', href: 'https://shanixdigitaltechnologies.in' },
+              { label: 'Instagram', text: 'ig', href: 'https://shanixdigitaltechnologies.in' },
+            ].map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="grid h-9 w-9 place-items-center rounded-full bg-white text-xs font-bold text-[#0F172A] shadow-xs transition-colors hover:bg-[#0F172A] hover:text-white"
+              >
+                {s.text}
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
@@ -80,7 +101,7 @@ export function Footer({ onOpenDemo }: FooterProps) {
               <li><Link to="/features" className="hover:text-[#2563EB]">Modules</Link></li>
               <li><Link to="/portals" className="hover:text-[#2563EB]">Portals</Link></li>
               <li><Link to="/pricing" className="hover:text-[#2563EB]">Pricing</Link></li>
-              <li><Link to="/contact" className="hover:text-[#2563EB]">Contact</Link></li>
+              <li><Link to="/about" className="hover:text-[#2563EB]">About</Link></li>
             </ul>
           </div>
 
@@ -95,21 +116,11 @@ export function Footer({ onOpenDemo }: FooterProps) {
           </div>
 
           <div>
-            <h4 className="mb-4 text-sm font-bold text-[#0F172A]">Portals</h4>
+            <h4 className="mb-4 text-sm font-bold text-[#0F172A]">Legal</h4>
             <ul className="space-y-2.5 text-sm text-slate-600">
-              <li><Link to="/portals" className="hover:text-[#2563EB]">Principal &amp; Admin</Link></li>
-              <li><Link to="/portals" className="hover:text-[#2563EB]">Faculty &amp; HODs</Link></li>
-              <li><Link to="/portals" className="hover:text-[#2563EB]">Parent &amp; Student</Link></li>
-              <li><Link to="/login" className="hover:text-[#2563EB]">Institution Login</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="mb-4 text-sm font-bold text-[#0F172A]">Legal &amp; Demo</h4>
-            <ul className="space-y-2.5 text-sm text-slate-600">
-              <li><Link to="/about" className="hover:text-[#2563EB]">About Shanix</Link></li>
               <li><Link to="/privacy-policy" className="hover:text-[#2563EB]">Privacy Policy</Link></li>
               <li><Link to="/terms" className="hover:text-[#2563EB]">Terms of Service</Link></li>
+              <li><Link to="/login" className="hover:text-[#2563EB]">Institution Login</Link></li>
               <li>
                 <button
                   type="button"
@@ -118,6 +129,24 @@ export function Footer({ onOpenDemo }: FooterProps) {
                 >
                   Book Live Demo
                 </button>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="mb-4 text-sm font-bold text-[#0F172A]">Contact</h4>
+            <ul className="space-y-3 text-sm text-slate-600">
+              <li className="flex items-start gap-2">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
+                <span>Mon&ndash;Sat &bull; 9:30 AM IST</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
+                <span>hello@univentra.in</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0F172A]" aria-hidden="true" />
+                <span>Shanix Digital Technologies, India</span>
               </li>
             </ul>
           </div>
