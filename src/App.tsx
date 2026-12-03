@@ -1,23 +1,23 @@
 import { useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Preloader } from './components/Preloader';
+import { ScrollToTop } from './components/ScrollToTop';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { SegmentStrip } from './components/SegmentStrip';
-import { CorePillars } from './components/CorePillars';
-import { ModulesExplorer } from './components/ModulesExplorer';
-import { PortalsBento } from './components/PortalsBento';
-import { OnboardingSteps } from './components/OnboardingSteps';
-import { Pricing } from './components/Pricing';
-import { Integrations } from './components/Integrations';
-import { FaqAccordion } from './components/FaqAccordion';
-import { CtaBanner } from './components/CtaBanner';
-import { DemoModal, LoginModal } from './components/DemoModal';
 import { Footer } from './components/Footer';
+import { DemoModal } from './components/DemoModal';
+import { HomePage } from './pages/HomePage';
+import { FeaturesPage } from './pages/FeaturesPage';
+import { PortalsPage } from './pages/PortalsPage';
+import { PricingPage } from './pages/PricingPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { LoginPage } from './pages/LoginPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { TermsPage } from './pages/TermsPage';
 
 export function App() {
   const [demoOpen, setDemoOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState('');
-  const [loginOpen, setLoginOpen] = useState(false);
 
   const openDemo = (plan = '') => {
     setSelectedPlan(plan);
@@ -25,7 +25,8 @@ export function App() {
   };
 
   return (
-    <>
+    <BrowserRouter>
+      <ScrollToTop />
       <Preloader />
       <a
         href="#main-content"
@@ -34,19 +35,21 @@ export function App() {
         Skip to main content
       </a>
 
-      <Navbar onOpenDemo={openDemo} onOpenLogin={() => setLoginOpen(true)} />
+      <Navbar onOpenDemo={openDemo} />
 
       <main id="main-content">
-        <Hero onOpenDemo={openDemo} />
-        <SegmentStrip />
-        <CorePillars />
-        <ModulesExplorer />
-        <PortalsBento />
-        <OnboardingSteps />
-        <Pricing onOpenDemo={openDemo} />
-        <Integrations />
-        <FaqAccordion />
-        <CtaBanner onOpenDemo={openDemo} />
+        <Routes>
+          <Route path="/" element={<HomePage onOpenDemo={openDemo} />} />
+          <Route path="/features" element={<FeaturesPage onOpenDemo={openDemo} />} />
+          <Route path="/portals" element={<PortalsPage onOpenDemo={openDemo} />} />
+          <Route path="/pricing" element={<PricingPage onOpenDemo={openDemo} />} />
+          <Route path="/about" element={<AboutPage onOpenDemo={openDemo} />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="*" element={<HomePage onOpenDemo={openDemo} />} />
+        </Routes>
       </main>
 
       <Footer onOpenDemo={openDemo} />
@@ -56,12 +59,7 @@ export function App() {
         initialPlan={selectedPlan}
         onClose={() => setDemoOpen(false)}
       />
-      <LoginModal
-        open={loginOpen}
-        onClose={() => setLoginOpen(false)}
-        onSwitchToDemo={() => openDemo()}
-      />
-    </>
+    </BrowserRouter>
   );
 }
 

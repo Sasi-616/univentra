@@ -66,53 +66,47 @@ export function Pricing({ onOpenDemo }: PricingProps) {
   const [isAnnual, setIsAnnual] = useState(true);
 
   return (
-    <section id="pricing" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+    <section id="pricing" className="bg-white py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <span className="mb-3 inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
+          <span className="mb-3 inline-block rounded-full bg-[#EEF2FF] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
             Transparent SaaS Pricing
           </span>
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
             Predictable Per-Student Pricing Built for Scale
           </h2>
-          <p className="mt-3.5 text-base text-slate-600 sm:text-lg">
+          <p className="mt-3.5 text-base text-[#475569] sm:text-lg">
             No hidden server fees or surprise upgrade charges. Start with core operations and scale across campuses effortlessly.
           </p>
 
+          {/* Pill Switcher */}
           <div
-            className="mt-7 inline-flex items-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-4 py-2"
+            className="mt-8 inline-flex items-center rounded-full bg-slate-100 p-1"
             role="group"
             aria-label="Billing Cycle"
           >
-            <span className={`text-xs font-semibold sm:text-sm ${!isAnnual ? 'text-slate-900' : 'text-slate-500'}`}>
-              Quarterly
-            </span>
             <button
               type="button"
-              role="switch"
-              aria-checked={isAnnual}
-              aria-label="Toggle Annual Billing"
-              onClick={() => setIsAnnual((prev) => !prev)}
-              className={`relative h-6 w-12 cursor-pointer rounded-full p-0.5 transition-colors ${
-                isAnnual ? 'bg-brand-900' : 'bg-slate-400'
+              onClick={() => setIsAnnual(true)}
+              className={`cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                isAnnual ? 'bg-white text-[#0F172A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <span
-                className={`block h-5 w-5 rounded-full bg-white transition-transform ${
-                  isAnnual ? 'translate-x-6' : 'translate-x-0'
-                }`}
-              />
+              Annual <span className="ml-1 text-[#059669]">(Save 20%)</span>
             </button>
-            <span className={`text-xs font-semibold sm:text-sm ${isAnnual ? 'text-slate-900' : 'text-slate-500'}`}>
-              Annual Billing
-              <span className="ml-1.5 inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-semantic-emerald">
-                Save 20%
-              </span>
-            </span>
+            <button
+              type="button"
+              onClick={() => setIsAnnual(false)}
+              className={`cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                !isAnnual ? 'bg-white text-[#0F172A] shadow-xs' : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Quarterly
+            </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-3">
           {plans.map((plan, idx) => (
             <motion.article
               key={plan.name}
@@ -120,24 +114,26 @@ export function Pricing({ onOpenDemo }: PricingProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className={`relative flex flex-col rounded-2xl bg-white p-7 sm:p-8 ${
-                plan.popular ? 'border-2 border-brand-900 shadow-lg' : 'border border-slate-200 shadow-xs'
+              className={`relative flex flex-col rounded-2xl bg-white p-8 ${
+                plan.popular
+                  ? 'ring-2 ring-[#2563EB] shadow-xl'
+                  : 'border border-slate-200 shadow-xs'
               }`}
             >
               {plan.popular && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-brand-900 px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#2563EB] px-4 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                   Most Popular
                 </div>
               )}
 
               <div>
-                <h3 className="text-xl font-bold text-slate-900">{plan.name}</h3>
+                <h3 className="text-xl font-bold text-[#0F172A]">{plan.name}</h3>
                 <p className="mt-1 text-sm text-slate-500">{plan.tagline}</p>
               </div>
 
-              <div className="mt-5 flex items-baseline gap-1">
-                <span className="text-xl font-bold text-slate-900">₹</span>
-                <span className="tabular-nums text-4xl font-bold text-slate-900">
+              <div className="mt-6 flex items-baseline gap-1">
+                <span className="text-xl font-bold text-[#0F172A]">₹</span>
+                <span className="tabular-nums text-4xl font-bold text-[#0F172A]">
                   {isAnnual ? plan.annual : plan.quarterly}
                 </span>
                 <span className="text-sm text-slate-500">/ student / month</span>
@@ -150,7 +146,7 @@ export function Pricing({ onOpenDemo }: PricingProps) {
               <ul className="my-6 flex-1 space-y-3">
                 {plan.features.map((feat) => (
                   <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-700">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-semantic-emerald" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#059669]" aria-hidden="true" />
                     <span>{feat}</span>
                   </li>
                 ))}
@@ -161,8 +157,8 @@ export function Pricing({ onOpenDemo }: PricingProps) {
                 onClick={() => onOpenDemo(plan.name)}
                 className={`w-full cursor-pointer rounded-full px-5 py-3 text-sm font-semibold transition-all ${
                   plan.popular
-                    ? 'bg-brand-600 text-white shadow-sm hover:bg-brand-700-cta hover:shadow-md'
-                    : 'border border-slate-200 bg-white text-brand-900 hover:border-brand-700 hover:bg-brand-50'
+                    ? 'bg-[#2563EB] text-white shadow-sm hover:bg-[#1D4ED8]'
+                    : 'border border-slate-200 bg-white text-[#1E3A8A] hover:border-[#2563EB] hover:bg-[#EEF2FF]'
                 }`}
               >
                 {plan.cta}

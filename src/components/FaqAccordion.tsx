@@ -1,3 +1,5 @@
+import { Plus } from 'lucide-react';
+
 const faqs = [
   {
     q: "How does UNIVENTRA ensure our institution's data is isolated and secure?",
@@ -28,35 +30,30 @@ const faqs = [
 
 export function FaqAccordion() {
   return (
-    <section id="faq" className="py-16 sm:py-24" aria-labelledby="faq-heading">
-      <div className="mx-auto max-w-[840px] px-4 sm:px-6">
+    <section id="faq" className="bg-white py-20 lg:py-24" aria-labelledby="faq-heading">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12 text-center">
-          <span className="mb-3 inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
+          <span className="mb-3 inline-block rounded-full bg-[#EEF2FF] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
             Frequently Asked Questions
           </span>
-          <h2 id="faq-heading" className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 id="faq-heading" className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
             Everything Institutional Leaders Ask Before Switching
           </h2>
         </div>
 
-        <div className="faq-accordion space-y-3">
+        <div className="faq-accordion divide-y divide-slate-200 border-t border-b border-slate-200">
           {faqs.map((item) => (
-            <details
-              key={item.q}
-              open={item.open}
-              className="group rounded-xl border border-slate-200 bg-white transition-colors open:border-brand-900/35 open:shadow-xs"
-            >
-              <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 font-[family-name:var(--font-display)] text-sm font-bold text-slate-900 hover:bg-slate-50 sm:text-base [&::-webkit-details-marker]:hidden">
+            <details key={item.q} open={item.open} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-[family-name:var(--font-display)] text-base font-bold text-[#0F172A] sm:text-lg [&::-webkit-details-marker]:hidden">
+                <span>{item.q}</span>
                 <span
-                  className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-brand-50 text-sm font-bold text-brand-900 transition-colors group-open:bg-brand-900 group-open:text-white"
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#EEF2FF] text-[#1E3A8A] transition-transform duration-200 group-open:rotate-45 group-open:bg-[#2563EB] group-open:text-white"
                   aria-hidden="true"
                 >
-                  <span className="group-open:hidden">+</span>
-                  <span className="hidden group-open:inline">&minus;</span>
+                  <Plus className="h-4 w-4" />
                 </span>
-                <span>{item.q}</span>
               </summary>
-              <div className="px-5 pb-4 pl-14 text-sm leading-relaxed text-slate-600">
+              <div className="pt-3 pr-10 text-sm leading-relaxed text-[#475569] sm:text-[15px]">
                 <p>{item.a}</p>
               </div>
             </details>

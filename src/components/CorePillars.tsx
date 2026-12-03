@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { GraduationCap, IndianRupee, ShieldCheck } from 'lucide-react';
+import { GraduationCap, IndianRupee, ShieldCheck, ArrowRight } from 'lucide-react';
 
 const pillars = [
   {
@@ -24,41 +25,43 @@ const pillars = [
 
 export function CorePillars() {
   return (
-    <section id="features" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="mx-auto mb-12 max-w-2xl text-center"
-        >
-          <span className="mb-3 inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-700">
+    <section id="features" className="bg-white py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <span className="mb-3 inline-block rounded-full bg-[#EEF2FF] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#1E3A8A]">
             Why UNIVENTRA
           </span>
-          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">
             Built for Operational Precision, Not Patchwork Add-Ons
           </h2>
-          <p className="mt-3.5 text-base text-slate-600 sm:text-lg">
-            Every academic, financial, and administrative workflow shares one source of truth—eliminating manual reconciliation across departments.
+          <p className="mt-3.5 text-base text-[#475569] sm:text-lg">
+            Every academic, financial, and administrative workflow shares one source of truth across departments.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
           {pillars.map(({ icon: Icon, title, description }, idx) => (
             <motion.article
               key={title}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="rounded-2xl border border-slate-200 bg-white p-7 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-600/30 hover:shadow-md"
+              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:border-[#2563EB]/40 hover:shadow-lg"
             >
-              <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-900">
+              <div className="mb-6 grid h-12 w-12 place-items-center rounded-xl bg-[#EEF2FF] text-[#1E3A8A]">
                 <Icon className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h3 className="mb-2.5 text-lg font-bold text-slate-900">{title}</h3>
-              <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">{description}</p>
+              <h3 className="mb-3 text-xl font-bold text-[#0F172A]">{title}</h3>
+              <p className="mb-6 flex-1 text-sm leading-relaxed text-[#475569] sm:text-[15px]">
+                {description}
+              </p>
+              <Link
+                to="/features"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+              >
+                Learn more <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </motion.article>
           ))}
         </div>

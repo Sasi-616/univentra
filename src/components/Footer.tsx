@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 interface FooterProps {
   onOpenDemo: (plan?: string) => void;
 }
@@ -6,18 +8,18 @@ export function Footer({ onOpenDemo }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 pt-14 pb-8">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 border-b border-slate-200 pb-10 sm:grid-cols-2 lg:grid-cols-6">
+    <footer className="border-t border-slate-200 bg-[#F8FAFC] pt-16 pb-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 border-b border-slate-200 pb-12 sm:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
-            <a href="#top" className="inline-flex items-center" aria-label="UNIVENTRA Home">
+            <Link to="/" className="inline-flex items-center" aria-label="UNIVENTRA Home">
               <img
                 src="/assets/logos/Logo.svg"
                 alt="UNIVENTRA — Education. Administration. Connected."
                 className="h-9 w-auto object-contain"
               />
-            </a>
-            <p className="mt-3 text-sm font-semibold text-slate-900">
+            </Link>
+            <p className="mt-4 text-sm font-semibold text-[#0F172A]">
               Education. Administration. Connected.
             </p>
             <p className="mt-1.5 text-sm text-slate-500">
@@ -26,7 +28,7 @@ export function Footer({ onOpenDemo }: FooterProps) {
                 href="https://shanixdigitaltechnologies.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-slate-700 underline-offset-2 hover:text-brand-900 hover:underline"
+                className="font-semibold text-slate-700 underline-offset-2 hover:text-[#1E3A8A] hover:underline"
               >
                 Shanix Digital Technologies
               </a>
@@ -34,42 +36,42 @@ export function Footer({ onOpenDemo }: FooterProps) {
           </div>
 
           <div>
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-slate-900">
+            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
               Product Modules
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-600">
-              <li><a href="#modules" className="transition-colors hover:text-brand-900">Online Admissions &amp; SIS</a></li>
-              <li><a href="#modules" className="transition-colors hover:text-brand-900">Biometric Attendance</a></li>
-              <li><a href="#modules" className="transition-colors hover:text-brand-900">CBSE &amp; CBCS Exams</a></li>
-              <li><a href="#modules" className="transition-colors hover:text-brand-900">UPI Fee &amp; HR Payroll</a></li>
+              <li><Link to="/features" className="transition-colors hover:text-[#2563EB]">Online Admissions &amp; SIS</Link></li>
+              <li><Link to="/features" className="transition-colors hover:text-[#2563EB]">Biometric Attendance</Link></li>
+              <li><Link to="/features" className="transition-colors hover:text-[#2563EB]">CBSE &amp; CBCS Exams</Link></li>
+              <li><Link to="/features" className="transition-colors hover:text-[#2563EB]">UPI Fee &amp; HR Payroll</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-slate-900">
+            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
               Portals
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-600">
-              <li><a href="#portals" className="transition-colors hover:text-brand-900">Principal &amp; Admin</a></li>
-              <li><a href="#portals" className="transition-colors hover:text-brand-900">Faculty &amp; HODs</a></li>
-              <li><a href="#portals" className="transition-colors hover:text-brand-900">Parent &amp; Student App</a></li>
-              <li><a href="#portals" className="transition-colors hover:text-brand-900">Multi-Campus Super Admin</a></li>
+              <li><Link to="/portals" className="transition-colors hover:text-[#2563EB]">Principal &amp; Admin</Link></li>
+              <li><Link to="/portals" className="transition-colors hover:text-[#2563EB]">Faculty &amp; HODs</Link></li>
+              <li><Link to="/portals" className="transition-colors hover:text-[#2563EB]">Parent &amp; Student App</Link></li>
+              <li><Link to="/login" className="transition-colors hover:text-[#2563EB]">Institution Login</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-slate-900">
+            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
               Company
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-600">
-              <li><a href="#onboarding" className="transition-colors hover:text-brand-900">Onboarding Process</a></li>
-              <li><a href="#pricing" className="transition-colors hover:text-brand-900">SaaS Pricing</a></li>
-              <li><a href="#integrations" className="transition-colors hover:text-brand-900">Integrations</a></li>
+              <li><Link to="/about" className="transition-colors hover:text-[#2563EB]">About UNIVENTRA</Link></li>
+              <li><Link to="/pricing" className="transition-colors hover:text-[#2563EB]">SaaS Pricing</Link></li>
+              <li><Link to="/contact" className="transition-colors hover:text-[#2563EB]">Contact &amp; Sales</Link></li>
               <li>
                 <button
                   type="button"
                   onClick={() => onOpenDemo()}
-                  className="cursor-pointer transition-colors hover:text-brand-900"
+                  className="cursor-pointer transition-colors hover:text-[#2563EB]"
                 >
                   Book Live Demo
                 </button>
@@ -78,14 +80,14 @@ export function Footer({ onOpenDemo }: FooterProps) {
           </div>
 
           <div>
-            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-slate-900">
+            <h4 className="mb-3.5 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
               Legal &amp; Security
             </h4>
             <ul className="space-y-2.5 text-sm text-slate-600">
-              <li><a href="#faq" className="transition-colors hover:text-brand-900">Multi-Tenant Isolation</a></li>
-              <li><a href="#faq" className="transition-colors hover:text-brand-900">DPDP Act Readiness</a></li>
-              <li><a href="#faq" className="transition-colors hover:text-brand-900">Role &amp; Audit Controls</a></li>
-              <li><a href="#faq" className="transition-colors hover:text-brand-900">99.9% Uptime SLA</a></li>
+              <li><Link to="/privacy-policy" className="transition-colors hover:text-[#2563EB]">Privacy Policy</Link></li>
+              <li><Link to="/terms" className="transition-colors hover:text-[#2563EB]">Terms of Service</Link></li>
+              <li><Link to="/about" className="transition-colors hover:text-[#2563EB]">Multi-Tenant Isolation</Link></li>
+              <li><Link to="/about" className="transition-colors hover:text-[#2563EB]">DPDP Act Readiness</Link></li>
             </ul>
           </div>
         </div>
