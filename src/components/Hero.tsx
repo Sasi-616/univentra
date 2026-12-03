@@ -9,7 +9,7 @@ interface HeroProps {
 
 type RoleKey = 'admin' | 'faculty' | 'student' | 'parent';
 
-export function Hero({ onOpenDemo }: HeroProps) {
+export function Hero(_props: HeroProps) {
   const [role, setRole] = useState<RoleKey>('admin');
 
   const roleMetrics: Record<RoleKey, { stat: string; label: string; pct: string; tag: string }> = {
@@ -42,14 +42,13 @@ export function Hero({ onOpenDemo }: HeroProps) {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-5">
-          <button
-            type="button"
-            onClick={() => onOpenDemo()}
-            className="inline-flex cursor-pointer items-center justify-center gap-3 rounded-full bg-[#0F172A] px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#1E3A8A] sm:text-base"
+          <Link
+            to="/contact"
+            className="inline-flex items-center justify-center gap-3 rounded-full bg-[#0F172A] px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#1E3A8A] sm:text-base"
           >
             Schedule Call
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </Link>
           <Link
             to="/features"
             className="inline-flex items-center justify-center py-4 text-sm font-semibold text-[#0F172A] underline underline-offset-4 transition-colors hover:text-[#2563EB] sm:text-base"

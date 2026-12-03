@@ -1,10 +1,11 @@
+import { Link } from 'react-router-dom';
 import { Play } from 'lucide-react';
 
 interface CorePillarsProps {
   onOpenDemo?: (plan?: string) => void;
 }
 
-export function CorePillars({ onOpenDemo }: CorePillarsProps) {
+export function CorePillars(_props: CorePillarsProps) {
   return (
     <section
       id="about"
@@ -60,14 +61,13 @@ export function CorePillars({ onOpenDemo }: CorePillarsProps) {
           </div>
 
           {/* Protruding Circular Button (Aligned flush with corner) */}
-          <button
-            type="button"
-            onClick={() => onOpenDemo?.()}
+          <Link
+            to="/contact"
             aria-label="Watch walkthrough or book demo"
-            className="absolute -right-2 -bottom-2 grid h-20 w-20 cursor-pointer place-items-center rounded-full bg-[#2563EB] text-white shadow-xl ring-[10px] ring-[#F4F4F4] transition-transform hover:scale-105 hover:bg-[#1D4ED8]"
+            className="absolute -right-2 -bottom-2 grid h-20 w-20 place-items-center rounded-full bg-[#2563EB] text-white shadow-xl ring-[10px] ring-[#F4F4F4] transition-transform hover:scale-105 hover:bg-[#1D4ED8]"
           >
             <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

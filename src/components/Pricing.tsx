@@ -33,7 +33,7 @@ const plans = [
   },
 ];
 
-export function Pricing({ onOpenDemo }: PricingProps) {
+export function Pricing(_props: PricingProps) {
   const [isAnnual, setIsAnnual] = useState(true);
 
   return (
@@ -106,18 +106,17 @@ export function Pricing({ onOpenDemo }: PricingProps) {
             </div>
 
             <div className="mt-8 flex items-center justify-end">
-              <button
-                type="button"
-                onClick={() => onOpenDemo(plan.name)}
+              <Link
+                to="/contact"
                 aria-label={`Select ${plan.name} plan`}
-                className={`grid h-12 w-16 cursor-pointer place-items-center rounded-full border transition-colors ${
+                className={`grid h-12 w-16 place-items-center rounded-full border transition-colors ${
                   plan.primaryBtn
                     ? 'border-[#0F172A] bg-[#0F172A] text-white hover:bg-[#2563EB] hover:border-[#2563EB]'
                     : 'border-[#0F172A]/40 bg-transparent text-[#0F172A] hover:bg-[#0F172A] hover:text-white'
                 }`}
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </Link>
             </div>
           </article>
         ))}

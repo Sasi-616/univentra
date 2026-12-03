@@ -27,7 +27,7 @@ const faqs = [
   },
 ];
 
-export function FaqAccordion({ onOpenDemo }: FaqAccordionProps) {
+export function FaqAccordion(_props: FaqAccordionProps) {
   return (
     <section id="faq" className="px-2 py-2 sm:px-4 sm:py-4" aria-labelledby="faq-heading">
       <div className="mx-auto grid max-w-(--container-panel) gap-12 rounded-[2rem] bg-white px-5 py-14 md:px-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14 xl:px-16 xl:py-20">
@@ -40,13 +40,12 @@ export function FaqAccordion({ onOpenDemo }: FaqAccordionProps) {
             As an enterprise Education ERP provider, we are dedicated to transparent security, data migration, and compliance answers for campus leaders.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onOpenDemo?.()}
-              className="cursor-pointer rounded-full border border-[#0F172A] px-6 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white"
+            <Link
+              to="/contact"
+              className="rounded-full border border-[#0F172A] px-6 py-3 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white"
             >
               More Questions
-            </button>
+            </Link>
             <Link
               to="/contact"
               className="px-4 py-3 text-sm font-semibold text-[#0F172A] underline underline-offset-4 hover:text-[#2563EB]"

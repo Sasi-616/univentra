@@ -6,7 +6,7 @@ interface FooterProps {
   onOpenDemo: (plan?: string) => void;
 }
 
-export function Footer({ onOpenDemo }: FooterProps) {
+export function Footer(_props: FooterProps) {
   const year = new Date().getFullYear();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -122,13 +122,9 @@ export function Footer({ onOpenDemo }: FooterProps) {
               <li><Link to="/terms" className="hover:text-[#2563EB]">Terms of Service</Link></li>
               <li><Link to="/login" className="hover:text-[#2563EB]">Institution Login</Link></li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenDemo()}
-                  className="cursor-pointer hover:text-[#2563EB]"
-                >
+                <Link to="/contact" className="hover:text-[#2563EB]">
                   Book Live Demo
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
